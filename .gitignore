@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.log
+*.w2card.json
+*.w2cards.json
+.env
+.venv/
