@@ -1,0 +1,50 @@
+name: Build Windows EXE Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/windows-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: 'x86'
+
+      - name: Install build dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyinstaller
+
+      - name: Build Command Card Builder
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed --name War2CommandCardBuilder --add-data "War2_Remaster_Command_Cards_Final.json;." --add-data "War2_Card_Reference.json;." war2_command_card_builder.py
+          Get-FileHash dist\War2CommandCardBuilder.exe -Algorithm SHA256 | Format-List
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v3.4.0
+          TITLE: Warcraft II Remastered Command Card Builder v3.4 - Windows EXE
+        run: |
+          $asset = "dist\War2CommandCardBuilder.exe"
+          $notes = "Portable 32-bit Windows EXE built from the newest saved Builder v3.4 source, including true runtime add/delete, multi-card projects, restore support, and runtime cross-training compatibility."
+          gh release view $env:TAG --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:TAG $asset --clobber --repo $env:GITHUB_REPOSITORY
+          } else {
+            gh release create $env:TAG $asset --target $env:GITHUB_SHA --title $env:TITLE --notes $notes --repo $env:GITHUB_REPOSITORY
+          }
