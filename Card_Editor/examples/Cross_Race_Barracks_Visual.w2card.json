@@ -1,0 +1,31 @@
+{
+  "format": "War2CardMod",
+  "version": 2,
+  "name": "Cross-Race Barracks Visual Layout",
+  "cards": [
+    {
+      "target_card": "sgHBarracksCard",
+      "buttons": [
+        { "source_card": "sgHBarracksCard", "source_button": 1 },
+        { "source_card": "sgHBarracksCard", "source_button": 2 },
+        { "source_card": "sgHBarracksCard", "source_button": 3 },
+        { "source_card": "sgHBarracksCard", "source_button": 4 },
+        { "source_card": "sgHBarracksCard", "source_button": 5 },
+        { "source_card": "sgHBarracksCard", "source_button": 6 },
+        { "source_card": "sgOBarracksCard", "source_button": 1, "panel_slot": 4 }
+      ]
+    },
+    {
+      "target_card": "sgOBarracksCard",
+      "buttons": [
+        { "source_card": "sgOBarracksCard", "source_button": 1 },
+        { "source_card": "sgOBarracksCard", "source_button": 2 },
+        { "source_card": "sgOBarracksCard", "source_button": 3 },
+        { "source_card": "sgOBarracksCard", "source_button": 4 },
+        { "source_card": "sgOBarracksCard", "source_button": 5 },
+        { "source_card": "sgOBarracksCard", "source_button": 6 },
+        { "source_card": "sgHBarracksCard", "source_button": 1, "panel_slot": 4 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warcraft II Source-Verified Card Editor 1.5.1</title>
+<style>
+:root{color-scheme:dark}body{background:#111824;color:#e5eefa;font:17px/1.57 "Segoe UI",Arial,sans-serif;margin:auto;padding:40px 24px;max-width:1020px}
+h1{color:#a9d5ff;font-size:34px}h2{color:#9bd6ff;margin-top:35px;border-bottom:1px solid #36526a;padding-bottom:6px}
+h3{color:#c3e8ff}a{color:#8fcaff}code{font:0.88em Consolas,monospace;background:#263344;border:1px solid #35475c;padding:2px 6px;border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid #344356;padding:10px;text-align:left;vertical-align:top}
+th{background:#233144}.muted{color:#b1c2d8}.note{border-left:3px solid #618ab7;padding:12px 15px;background:#192638;margin:22px 0}
+.warning{border-left:3px solid #cb9e55;padding:12px 15px;background:#332b20;margin:22px 0}
+</style></head><body>
+<h1>Warcraft II Card Editor 1.5.1</h1>
+<p class="muted">Source-verified standalone editor for Warcraft II Remastered x86 build 1.0.2.2818. The original Card Runtime 1.3.0 has not been changed.</p>
+<h2>Start in three steps</h2>
+<ol><li>Double-click <code>Run_Card_Editor.bat</code> or <code>War2CardEditor.exe</code>.</li>
+<li>Select a unit or building on the left, then choose a verified source button on the right. Use <strong>Add, Replace, Delete, Move Up/Down, Set Slot, or Advanced Values</strong>.</li>
+<li>Click <strong>Validate</strong>, then <strong>Save As</strong> to write a normal <code>.w2card.json</code> profile. The editor does not touch the game.</li></ol>
+<div class="note"><strong>The verified engine evidence:</strong> 120 original group descriptors, 665 button references, 369 distinct original 24-byte button records, 60 canonical command card types, and 56 compatible semantic cards in the preserved Card Runtime.</div>
+<h2>What was fixed from older editors</h2>
+<table><tr><th>Field or behavior</th><th>Verified original meaning</th></tr>
+<tr><td>24-byte record +0</td><td>Actual command-panel slot. Native stock layout has only <strong>0–8</strong> (3×3).</td></tr>
+<tr><td>Record +2 (WORD)</td><td><strong>Graphical icon ID</strong>. Previously confused with the command text identifier in some research.</td></tr>
+<tr><td>Record +4 / +8 / +12</td><td>Original primary visibility callback, secondary gate callback, and actual click callback.</td></tr>
+<tr><td>Record +16 / +17</td><td>Behavior-dependent visibility/variant byte and action/ID parameter byte. Overriding one does not change the copied callback.</td></tr>
+<tr><td>Record +18 (WORD)</td><td><strong>Command tooltip/text resource ID</strong>, distinct from graphical icon.</td></tr>
+<tr><td>Record +20 / +22</td><td>Other source behavior WORD fields, exposed as targeting and auxiliary overrides, but their interpretation remains callback-dependent.</td></tr>
+<tr><td>Multiple records in a slot</td><td>Native conditional alternatives are real, not duplicate-icon mistakes. Their array evaluation order matters.</td></tr>
+<tr><td>Spell click</td><td>Can require selected actor, researched tech, mana, target selection, and source unit capability. Native Eye of Kilrogg takes an immediate path.</td></tr>
+</table>
+<h2>What the editor can do</h2>
+<p>Open a source group, examine its entire original ordered button list, and pick a source card entry from the verified library. Both lists display the original 196 Classic 46×38 button images loaded
+ directly from the locally installed <code>Data/Art/classic/HUD/Portrait-face.png</code>
+ and <code>Portrait-face.json</code> — no artwork is included in this release. You can append or replace a record, remove it, reorder it, move its panel slot, or override the actual original icon, text and action-parameter fields. Every modification remains within your staged version-2 JSON profile until you deliberately apply it using the separate Card Runtime.</p>
+<p>The right side also has <strong>Train Unit by ID (0–57)</strong> and <strong>Construct Building by ID (58–104)</strong>. These copy the appropriate Human or Orc verified train/build template and override the two source ID parameters, exactly as the old runtime expects. Game producer rules, research, map permissions and build context can still block them.</p>
+<div class="warning"><strong>Original slots and extended slots:</strong> original game source confirms a 3×3 panel using positions 0–8. The historical v2 JSON schema allows positions 9–15, but these are not confirmed visible in the stock game. They appear in the editor as <em>extended/experimental</em> and prompt a warning.</div>
+<div class="warning"><strong>Source-only cards:</strong> the game has four card symbols not recognized by the preserved 1.3 Card Runtime: <code>sgHAtkPeonCard</code>, <code>sgOAtkPeonCard</code>, <code>sgHDwarvesCard</code>, and <code>sgOGoblinsCard</code>. They can be inspected but not used as an exported runtime target or button source. No unsupported runtime patch is attempted.</div>
+<h2>Apply offline and restore safely</h2>
+<ol><li>Save and validate the <code>.w2card.json</code> profile in this editor.</li>
+<li>Start the supported Warcraft II Remastered x86 game and enter an offline match.</li>
+<li>Open the preserved <code>War2CardRuntime.exe</code> separately. Load and validate the profile, then deliberately click <strong>Attach + Apply</strong>.</li>
+<li>Reselect the affected unit/building to redraw its card. When finished, click <strong>Restore Originals</strong> in Card Runtime.</li></ol>
+<p>Nothing was live-applied as part of this build. Multiplayer changes must be synchronized across participating clients. Never assume a visible custom spell can be cast by a different unit or building.</p>
+<h2>Automatic game artwork discovery</h2>
+<p>The editor searches standard Windows Program Files game installations,
+its parent folders when placed beside a portable game, and
+<code>WAR2_REMASTER_DIR</code> for custom installations. It reads
+<code>Warcraft II Remastered\x86\Data\Art\classic\HUD\Portrait-face.png</code>
+and the matching <code>Portrait-face.json</code> to crop the 196 original Classic
+icons into memory (no files are written). Without the game, the editor still works
+using source-accurate IDs, icon numbers and labels. The full game textures are never
+included in GitHub, installer or ZIP.</p>
+<h2>Build, test, and source</h2>
+<p>Use <code>Verify_Card_Editor.bat</code> to run the original-source, project JSON, x86 editor serialization, and WinForms GUI smoke tests. Use <code>Build_Card_Editor.bat</code> to rebuild the actual <code>War2CardEditor.exe</code> from <code>src\War2CardEditor.cs</code>. Catalog regeneration from the original installed game is optional with <code>Regenerate_Source_Catalog.bat</code>.</p>
+<p>The verified data is in <code>data\native_cards_2818.json</code>, and the full original source manifest is in <code>data\original_665_manifest.csv</code>. The original 1.3 editor is preserved as <code>War2CardEditor_1.3_Original_Backup.exe</code>. Its <code>War2CardRuntime.exe</code> is copied unchanged.</p>
+<h2>Supported versions and limits</h2>
+<p>The research catalog is fingerprinted to original Remastered <code>1.0.2.2818</code>, SHA256 <code>1a396a77b123bbae46c6a2d92adc2ec6714134c24023ed8218f7a160a80ec162</code>. Profiles remain <code>War2CardMod</code> format version 2, maximum 64 edited cards and 64 records per card. The editor runs as a native Windows Forms x86 executable with .NET Framework. All game files remain unchanged.</p>
+</body></html>

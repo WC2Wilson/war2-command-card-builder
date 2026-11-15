@@ -1,0 +1,48 @@
+{
+  "format": "War2CardMod",
+  "version": 2,
+  "name": "Verified Mage Factory Spell Card",
+  "cards": [
+    {
+      "target_card": "sgHWizardCard",
+      "buttons": [
+        {
+          "source_card": "sgHWizardCard",
+          "source_button": 1
+        },
+        {
+          "source_card": "sgHWizardCard",
+          "source_button": 2
+        },
+        {
+          "source_card": "sgHWizardCard",
+          "source_button": 3
+        },
+        {
+          "source_card": "sgHWizardCard",
+          "source_button": 4
+        },
+        {
+          "source_card": "sgHWizardCard",
+          "source_button": 5
+        },
+        {
+          "source_card": "sgHWizardCard",
+          "source_button": 6
+        },
+        {
+          "source_card": "sgHWizardCard",
+          "source_button": 7
+        },
+        {
+          "source_card": "sgHWizardCard",
+          "source_button": 8
+        },
+        {
+          "source_card": "sgHWizardCard",
+          "source_button": 9
+        }
+      ]
+    }
+  ]
+}

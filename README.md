@@ -1,88 +1,49 @@
-# Warcraft II Remastered Command Card Builder v3.4
+# Warcraft II Remastered — Source-Verified Card Editor
 
-Editable-source runtime command-card editor for Warcraft II Remastered x86. This repository uses the newest saved Builder branch, **v3.4**, rather than the older fixed-row Card Editor or Command Card Studio v2.
+**New primary editor: version 1.5.1 (Windows x86).** This replaces the default launcher of the previous Python Command Card Builder v3.4; that legacy application remains in the repository and can still be launched separately.
 
-## What it does
+## Install
 
-Builder v3.4 edits command cards in the **running game**. It locates the live card-descriptor table, allocates a new runtime array for an edited card, writes the complete staged card, and redirects only that card descriptor to the new array. The Warcraft II executable on disk is not modified.
+Download the latest asset-free Windows ZIP from the [Releases page](https://github.com/WC2Wilson/war2-command-card-builder/releases), extract, then run **Run_Card_Editor.bat**. Or clone the repository and run **Card_Editor/Run_Card_Editor.bat**. The included Card Editor is an offline Windows Forms executable: it stages and validates version 2 War2CardMod JSON projects. It never attaches to a game by itself.
 
-Major features include:
+## Automatically loads original artwork from your installed game
 
-- true add and delete of button records;
-- drag-and-drop panel placement and record reordering;
-- duplicate, cut, copy and paste for one or many buttons;
-- copy/paste an entire card;
-- multiple conditional records in the same panel slot;
-- complete editing of every field in the 24-byte command-button record;
-- multi-card project save/load;
-- individual card JSON import/export;
-- undo/redo;
-- apply one card or all dirty cards;
-- restore the factory descriptor for one card or all cards;
-- independent runtime cards even when two native card IDs originally shared a static array;
-- optional runtime unit-producer compatibility for cross-training experiments;
-- v3.4 bounded descriptor discovery, background attach progress and apply-time crash guards.
+No Warcraft II artwork or other Blizzard assets are bundled or uploaded. The editor detects an installed Warcraft II Remastered x86 directory and reads the **original game files** Data/Art/classic/HUD/Portrait-face.png and Portrait-face.json. Using the game's own metadata, it crops 196 classic Forest icon frames, 46x38 pixels, in memory. Original game resources are read-only. Comparison against our previously verified atlas matched all 342,608 source pixels exactly.
 
-## Requirements
+Standard Windows Program Files installations and portable game folders are detected automatically. For a custom location, set the environment variable **WAR2_REMASTER_DIR** to the game's install directory (with or without x86). Without the game, the editor still works with button IDs and text; only art previews are absent.
 
-- Windows
-- Python 3.10 or newer
-- Warcraft II Remastered x86
-- A supported game build matching the included runtime mapping
-- Administrator rights may be required for process-memory access
+## Source-verified card editing
 
-No external Python packages are required.
+The included original 1.0.2.2818 research catalog contains 120 original group descriptors, 665 original button references, 369 distinct 24-byte original records, 60 canonical cards and 56 editable card types compatible with the preserved runtime. Four additional original cards are inspection-only because the runtime does not support their symbols.
 
-## Start
+The editor displays original native click callbacks, primary visibility and secondary predicates, 18 actual spells with mana requirements, and the correct record fields: **graphical icon ID at byte offset +2** and **text resource ID at +18**. Original game command slots 0–8 are confirmed; historical schema slots 9–15 are marked experimental.
 
-1. Start Warcraft II Remastered.
-2. Enter a match so the gameplay/card state is initialized.
-3. Double-click `Run_Command_Card_Builder.bat`, or run `py -3 war2_command_card_builder.py`.
-4. Click **Attach**.
-5. Wait for v3.4 to locate and capture the live card descriptors.
-6. Pick a card in the left pane and edit its staged records.
+Available operations include add, delete, replace, reorder, move-slot, advanced overrides, source library search, full-card project save/load, and Generic Train IDs 0–57 / Construct IDs 58–104. An added button does not bypass research, mana, unit-capability, target or producer restrictions.
 
-## Editing a card
+## The separate, unchanged Card Runtime
 
-The card workspace is staged in the editor until you apply it. You can add confirmed buttons from the searchable library, duplicate records, delete them completely, reorder them, and move them between panel slots 0 through 8. Every 24-byte field remains editable for advanced work.
+**Card_Editor/War2CardRuntime.exe is the original 1.3.0 executable, preserved byte-for-byte, not rebuilt or live-tested in this update.** To apply a saved version-2 card project, start a supported Warcraft II Remastered x86 offline match, open the separate runtime, load and Validate the profile, then explicitly use Attach + Apply. Reselect the unit to refresh the card, and choose Restore Originals after testing. Multiplayer synchronization is not guaranteed.
 
-When several conditional records occupy the same panel slot, their record order can affect which button appears. v3.4 preserves that ordering and validates dangerous duplicate-slot cases before applying.
+## Files and builds
 
-## Applying changes
+- **Card_Editor/War2CardEditor.exe** — new compiled Windows x86 Card Editor 1.5.1, no game art.
+- **Card_Editor/src/War2CardEditor.cs** — complete editor implementation.
+- **Card_Editor/War2CardRuntime.exe** — unchanged v1.3 runtime.
+- **Card_Editor/data/native_cards_2818.json** — extracted source-verified button catalog, no art.
+- **Card_Editor/data/original_665_manifest.csv** — exact native source reference metadata.
+- **Card_Editor/War2CardMod.schema.json** — legacy v2 project schema.
+- **Card_Editor/Build_Card_Editor.bat** — rebuild from source with the Windows .NET Framework C# compiler.
+- **Card_Editor/Verify_Card_Editor.bat** — source, saved v2 project, compiled executable and actual WinForms GUI tests (including a no-art mode).
+- **Card_Editor/README.html** — illustrated usage instructions (text only; does not embed game art).
 
-Use **Apply Current Card** for the selected card or the all-dirty apply command for a project. Builder allocates an array sized for the exact staged record count, writes it into the running process, and changes the live descriptor count/pointer.
+The GitHub Actions workflow rebuilds the Windows EXE and publishes an asset-free release ZIP. The installed game EXE/assets are not uploaded or modified.
 
-After applying, select another object in Warcraft II and then reselect the edited unit/building to force the command card to redraw.
+## Preserved older Python command-card builder
 
-## Cross-training compatibility
+The repository also still contains the previous live process-memory editing tool, **war2_command_card_builder.py** and **war2_backend.py**. Start it with **Run_Legacy_Command_Card_Builder.bat**. Its extra drag/drop, undo/redo and live runtime features have not been removed. The repository's original launcher now opens the source-verified offline editor as the default.
 
-The Builder contains the verified runtime producer-validation compatibility switch used for experiments such as a Human producer training an Orc unit or vice versa. It changes the running process only and is restored by **Restore All Factory Cards** or by exiting Warcraft II.
+## Original source fingerprint
 
-The compatibility switch is specific to unit-production validation. Upgrade, research and spell systems can have separate rules.
+Warcraft II Remastered x86 1.0.2.2818 SHA256: 1a396a77b123bbae46c6a2d92adc2ec6714134c24023ed8218f7a160a80ec162.
 
-## Restore
-
-Use **Restore Factory Card** to restore one card, or **Restore All Factory Cards** to restore all captured factory descriptors and the strict producer validation behavior. Exiting Warcraft II also discards the runtime changes.
-
-Do not free or externally overwrite a runtime array while a live card descriptor still points to it.
-
-## Project files
-
-Project save/load stores the staged card definitions so a set of edits can be reopened later. Individual card JSON import/export is useful for sharing a single card definition without replacing a whole project.
-
-## Repository files
-
-- `war2_command_card_builder.py` — v3.4 application and runtime card allocator.
-- `war2_backend.py` — shared process-memory/card-database layer used by the Builder.
-- `War2_Remaster_Command_Cards_Final.json` — confirmed Remastered card mapping used by the runtime editor.
-- `War2_Card_Reference.json` — command-button reference catalog used by the searchable library.
-- `Run_Command_Card_Builder.bat` — Windows launcher.
-- `tests/test_source.py` — portable source/data checks.
-
-## Multiplayer
-
-Runtime command-card changes are **not marked multiplayer-safe**. Simulation-changing runtime edits should be treated as experimental unless all peers are deliberately using an identical, verified setup.
-
-## Distribution
-
-This repository contains editor source and mapping/reference data only. It does not contain Warcraft II executables or game artwork/audio.
+Game icon detection tolerates other installed versions with the same original Classic frame geometry; the separate older runtime still enforces its own supported-build checks.

@@ -1,0 +1,25 @@
+{
+  "format": "War2CardMod",
+  "version": 2,
+  "name": "Generic Daemon Training Example",
+  "cards": [
+    {
+      "target_card": "sgOBarracksCard",
+      "buttons": [
+        { "source_card": "sgOBarracksCard", "source_button": 1 },
+        { "source_card": "sgOBarracksCard", "source_button": 2 },
+        { "source_card": "sgOBarracksCard", "source_button": 3 },
+        { "source_card": "sgOBarracksCard", "source_button": 4 },
+        { "source_card": "sgOBarracksCard", "source_button": 5 },
+        { "source_card": "sgOBarracksCard", "source_button": 6 },
+        {
+          "source_card": "sgOBarracksCard",
+          "source_button": 1,
+          "panel_slot": 4,
+          "visibility_parameter": 56,
+          "action_parameter": 56
+        }
+      ]
+    }
+  ]
+}

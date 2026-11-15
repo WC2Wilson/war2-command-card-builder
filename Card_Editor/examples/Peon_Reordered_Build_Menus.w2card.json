@@ -1,0 +1,20 @@
+{
+  "format": "War2CardMod",
+  "version": 2,
+  "name": "Peon Reordered Build Menus",
+  "cards": [
+    {
+      "target_card": "sgOPeasantCard",
+      "buttons": [
+        { "source_card": "sgOPeasantCard", "source_button": 1, "panel_slot": 0 },
+        { "source_card": "sgOPeasantCard", "source_button": 2, "panel_slot": 1 },
+        { "source_card": "sgOPeasantCard", "source_button": 3, "panel_slot": 2 },
+        { "source_card": "sgOPeasantCard", "source_button": 4, "panel_slot": 3 },
+        { "source_card": "sgOPeasantCard", "source_button": 5, "panel_slot": 4 },
+        { "source_card": "sgOPeasantCard", "source_button": 6, "panel_slot": 5 },
+        { "source_card": "sgOPeasantCard", "source_button": 8, "panel_slot": 6 },
+        { "source_card": "sgOPeasantCard", "source_button": 7, "panel_slot": 7 }
+      ]
+    }
+  ]
+}
