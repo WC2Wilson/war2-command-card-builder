@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Text;
 using System.Linq;
@@ -685,7 +685,7 @@ namespace War2CardEditorSourceVerified
                 string hay=(info.label+" "+info.family+" "+card.symbol+" "+card.name+" "+
                     info.click_rva+" "+info.primary_rule_name+" "+info.secondary_rule_name+" "+info.action_id);
                 if(filter.Length>0&&hay.IndexOf(filter,StringComparison.OrdinalIgnoreCase)<0)continue;
-                int i=_libraryGrid.Rows.Add(info.index,info.label,card.symbol,info.icon);
+                int i=_libraryGrid.Rows.Add(info.index,info.label,card.name,info.icon);
                 _libraryGrid.Rows[i].Tag=choice;
                 _libraryGrid.Rows[i].Cells["source_art"].Value=NativeIconId(info.icon);
             }
@@ -835,7 +835,7 @@ namespace War2CardEditorSourceVerified
         }
         void ResetCard() {
             if(_card==null||!_project.cards.ContainsKey(_card.symbol))return;
-            if(MessageBox.Show("Restore "+_card.symbol+" to its original source layout? This removes its staged edits.",
+            if(MessageBox.Show("Restore "+_card.name+" to its original source layout? This removes its staged edits.",
                 "Restore factory card",MessageBoxButtons.YesNo,MessageBoxIcon.Question)!=DialogResult.Yes)return;
             _project.cards.Remove(_card.symbol);Edited();RefreshCurrent(0);
         }
