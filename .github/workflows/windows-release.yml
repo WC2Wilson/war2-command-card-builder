@@ -1,13 +1,7 @@
 name: Build Windows Card Editor 1.5.1 (No Game Art)
 
+# Legacy package: automatic publication paused during numeric-ID migration.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'Card_Editor/**'
-      - '.github/workflows/windows-release.yml'
-      - 'README.md'
-      - 'Run_Command_Card_Builder.bat'
   workflow_dispatch:
 
 permissions:

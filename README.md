@@ -1,5 +1,15 @@
 # Warcraft II Remastered — Source-Verified Card Editor
 
+## Numeric catalog and compatibility notice
+
+For mods that require independently reproducible data, use the new [numeric catalog extractor](numeric_catalog/README.md). It reads card descriptors and 24-byte button records directly from the installed Remastered 1.0.2.2818 executable. It does not import the older reference JSON, research catalogs, or runtime symbol tables. IDs are derived from record RVAs and counts rather than historical names.
+
+The older editor, runtime, profiles and reference JSON still contain historical identifiers. Those identifiers are compatibility labels, not symbols recovered from the Remastered executable. The legacy reference also includes historical structure information; it is not an executable-only dataset. The old catalog generator checks native record bytes against the game but that check does not establish independent provenance of its labels or semantic annotations. Do not use the legacy files if your project excludes historical source-derived material.
+
+The numeric extractor is a separate read-only path, not yet a replacement for the legacy runtime. Automatic publication of the legacy package is paused pending migration.
+
+
+
 **New primary editor: version 1.5.1 (Windows x86).** This replaces the default launcher of the previous Python Command Card Builder v3.4; that legacy application remains in the repository and can still be launched separately.
 
 ## Screenshot: what the Card Editor does
@@ -22,7 +32,7 @@
 | **Right — Button overrides** | Optionally edit the selected record's icon, text ID, visibility byte, action byte, target WORD and auxiliary WORD; leave fields blank for the original values. |
 | **Bottom status** | Indicates the number of locally modified cards and whether changes have been applied anywhere. |
 
-**Example shown:** The selected **Human Guard Tower** (source card **sgHTowerCard**, original group **096**) has two commands: **Upgrade into Human Guard Tower** and **Upgrade into Human Cannon Tower**, shown in slots 0 and 1. The right-hand library is ready to supply additional verified buttons. The asterisk in **Unsaved project** indicates that staged changes are not yet saved.
+**Example shown:** The selected **Human Guard Tower** (original group **096**) has two commands: **Upgrade into Human Guard Tower** and **Upgrade into Human Cannon Tower**, shown in slots 0 and 1. The right-hand library is ready to supply additional verified buttons. The asterisk in **Unsaved project** indicates that staged changes are not yet saved.
 
 > **Important:** Copying a spell, training or upgrade button does **not** grant that capability to another unit. Research, player ownership, unit type, mana, targets, production conditions and other engine rules still apply. Test experimental changes offline.
 
@@ -36,7 +46,7 @@ No standalone Warcraft II art atlases, sprites or other game assets are bundled 
 
 Standard Windows Program Files installations and portable game folders are detected automatically. For a custom location, set the environment variable **WAR2_REMASTER_DIR** to the game's install directory (with or without x86). Without the game, the editor still works with button IDs and text; only art previews are absent.
 
-## Source-verified card editing
+## Legacy card editing
 
 The included original 1.0.2.2818 research catalog contains 120 original group descriptors, 665 original button references, 369 distinct 24-byte original records, 60 canonical cards and 56 editable card types compatible with the preserved runtime. Four additional original cards are inspection-only because the runtime does not support their symbols.
 
@@ -66,7 +76,7 @@ The GitHub Actions workflow rebuilds the Windows EXE and publishes an asset-free
 
 The repository also still contains the previous live process-memory editing tool, **war2_command_card_builder.py** and **war2_backend.py**. Start it with **Run_Legacy_Command_Card_Builder.bat**. Its extra drag/drop, undo/redo and live runtime features have not been removed. The repository's original launcher now opens the source-verified offline editor as the default.
 
-## Original source fingerprint
+## Remastered executable fingerprint
 
 Warcraft II Remastered x86 1.0.2.2818 SHA256: 1a396a77b123bbae46c6a2d92adc2ec6714134c24023ed8218f7a160a80ec162.
 
